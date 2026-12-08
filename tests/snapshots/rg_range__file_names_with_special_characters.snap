@@ -1,0 +1,59 @@
+---
+source: tests/rg_range.rs
+expression: repo.finish()
+---
+=== commit: base ===
+diff --git a/base.txt b/base.txt
+new file mode 100644
+index 0000000000..df967b96a5
+--- /dev/null
++++ b/base.txt
+@@ -0,0 +1,1 @@ base
++base
+
+=== commit: change ===
+diff --git a/a(1).txt b/a(1).txt
+new file mode 100644
+index 0000000000..478a0164c7
+--- /dev/null
++++ b/a(1).txt
+@@ -0,0 +1,1 @@ TODO here
++TODO here
+diff --git a/back\slash.txt b/back\slash.txt
+new file mode 100644
+index 0000000000..478a0164c7
+--- /dev/null
++++ b/back\slash.txt
+@@ -0,0 +1,1 @@ TODO here
++TODO here
+diff --git a/q"quote.txt b/q"quote.txt
+new file mode 100644
+index 0000000000..478a0164c7
+--- /dev/null
++++ b/q"quote.txt
+@@ -0,0 +1,1 @@ TODO here
++TODO here
+diff --git a/star*.txt b/star*.txt
+new file mode 100644
+index 0000000000..478a0164c7
+--- /dev/null
++++ b/star*.txt
+@@ -0,0 +1,1 @@ TODO here
++TODO here
+diff --git a/x:y.txt b/x:y.txt
+new file mode 100644
+index 0000000000..478a0164c7
+--- /dev/null
++++ b/x:y.txt
+@@ -0,0 +1,1 @@ TODO here
++TODO here
+
+=== run: rg-range @--..@ --sort path TODO ===
+exit: 0
+stdout:
+  a(1).txt:1:TODO here
+  back\slash.txt:1:TODO here
+  q"quote.txt:1:TODO here
+  star*.txt:1:TODO here
+  x:y.txt:1:TODO here
+stderr: <empty>

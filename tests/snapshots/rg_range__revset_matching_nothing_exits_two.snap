@@ -1,0 +1,18 @@
+---
+source: tests/rg_range.rs
+expression: repo.finish()
+---
+=== commit: base ===
+diff --git a/a.txt b/a.txt
+new file mode 100644
+index 0000000000..1333ed77b7
+--- /dev/null
++++ b/a.txt
+@@ -0,0 +1,1 @@ TODO
++TODO
+
+=== run: rg-range @-..@- TODO ===
+exit: 2
+stdout: <empty>
+stderr:
+  jj toolbox: revset '@-..@-' matched no revisions

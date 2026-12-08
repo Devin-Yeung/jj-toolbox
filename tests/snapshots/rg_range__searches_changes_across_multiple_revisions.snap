@@ -1,0 +1,37 @@
+---
+source: tests/rg_range.rs
+expression: repo.finish()
+---
+=== commit: base ===
+diff --git a/base.txt b/base.txt
+new file mode 100644
+index 0000000000..df967b96a5
+--- /dev/null
++++ b/base.txt
+@@ -0,0 +1,1 @@ base
++base
+
+=== commit: first ===
+diff --git a/first.txt b/first.txt
+new file mode 100644
+index 0000000000..7eb86d423b
+--- /dev/null
++++ b/first.txt
+@@ -0,0 +1,1 @@ TODO first
++TODO first
+
+=== commit: second ===
+diff --git a/second.txt b/second.txt
+new file mode 100644
+index 0000000000..9316db4edf
+--- /dev/null
++++ b/second.txt
+@@ -0,0 +1,1 @@ TODO second
++TODO second
+
+=== run: rg-range @---..@ --sort path TODO ===
+exit: 0
+stdout:
+  first.txt:1:TODO first
+  second.txt:1:TODO second
+stderr: <empty>

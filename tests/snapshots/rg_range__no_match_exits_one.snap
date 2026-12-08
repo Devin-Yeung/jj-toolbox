@@ -1,0 +1,26 @@
+---
+source: tests/rg_range.rs
+expression: repo.finish()
+---
+=== commit: base ===
+diff --git a/a.txt b/a.txt
+new file mode 100644
+index 0000000000..3367afdbbf
+--- /dev/null
++++ b/a.txt
+@@ -0,0 +1,1 @@ old
++old
+
+=== commit: change ===
+diff --git a/a.txt b/a.txt
+index 3367afdbbf..3e757656cf 100644
+--- a/a.txt
++++ b/a.txt
+@@ -1,1 +1,1 @@ new
+-old
++new
+
+=== run: rg-range @--..@ TODO ===
+exit: 1
+stdout: <empty>
+stderr: <empty>

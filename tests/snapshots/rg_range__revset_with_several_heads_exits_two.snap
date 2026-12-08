@@ -1,0 +1,27 @@
+---
+source: tests/rg_range.rs
+expression: repo.finish()
+---
+=== commit: one ===
+diff --git a/one.txt b/one.txt
+new file mode 100644
+index 0000000000..8ebf3fa6ac
+--- /dev/null
++++ b/one.txt
+@@ -0,0 +1,1 @@ TODO one
++TODO one
+
+=== commit: two ===
+diff --git a/two.txt b/two.txt
+new file mode 100644
+index 0000000000..a974024b94
+--- /dev/null
++++ b/two.txt
+@@ -0,0 +1,1 @@ TODO two
++TODO two
+
+=== run: rg-range description(substring:"one")|description(substring:"two") TODO ===
+exit: 2
+stdout: <empty>
+stderr:
+  jj toolbox: revset 'description(substring:"one")|description(substring:"two")' has 2 heads; narrow it to a single head

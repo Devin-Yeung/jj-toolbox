@@ -7,6 +7,10 @@
       url = "github:numtide/treefmt-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    rust-overlay = {
+      url = "github:oxalica/rust-overlay";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -26,6 +30,7 @@
         ./parts/devshells.nix
         ./parts/formatter.nix
         ./parts/pkgs.nix
+        ./parts/toolbox.nix
         ./parts/templates.nix
       ];
     };

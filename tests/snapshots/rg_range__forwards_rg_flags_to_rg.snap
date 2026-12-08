@@ -1,0 +1,27 @@
+---
+source: tests/rg_range.rs
+expression: repo.finish()
+---
+=== commit: base ===
+diff --git a/base.txt b/base.txt
+new file mode 100644
+index 0000000000..df967b96a5
+--- /dev/null
++++ b/base.txt
+@@ -0,0 +1,1 @@ base
++base
+
+=== commit: change ===
+diff --git a/hit.txt b/hit.txt
+new file mode 100644
+index 0000000000..13f5c6bde3
+--- /dev/null
++++ b/hit.txt
+@@ -0,0 +1,1 @@ Todo mixed case
++Todo mixed case
+
+=== run: rg-range @--..@ -i todo ===
+exit: 0
+stdout:
+  hit.txt:1:Todo mixed case
+stderr: <empty>

@@ -1,0 +1,3 @@
+[toolchain]
+channel = "nightly"
+components = ["cargo", "rustc", "clippy", "rustfmt", "rust-analyzer"]

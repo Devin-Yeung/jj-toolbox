@@ -1,0 +1,36 @@
+---
+source: tests/rg_range.rs
+expression: repo.finish()
+---
+=== commit: base ===
+diff --git a/gone.txt b/gone.txt
+new file mode 100644
+index 0000000000..ff0339bf3b
+--- /dev/null
++++ b/gone.txt
+@@ -0,0 +1,1 @@ TODO removed
++TODO removed
+diff --git a/ren.txt b/ren.txt
+new file mode 100644
+index 0000000000..c2a43aed1d
+--- /dev/null
++++ b/ren.txt
+@@ -0,0 +1,1 @@ TODO moved
++TODO moved
+
+=== commit: change ===
+diff --git a/gone.txt b/gone.txt
+deleted file mode 100644
+index ff0339bf3b..0000000000
+--- a/gone.txt
++++ /dev/null
+@@ -1,1 +0,0 @@ TODO removed
+-TODO removed
+diff --git a/ren.txt b/ren2.txt
+rename from ren.txt
+rename to ren2.txt
+
+=== run: rg-range @--..@ TODO ===
+exit: 1
+stdout: <empty>
+stderr: <empty>
